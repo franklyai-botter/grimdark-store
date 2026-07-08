@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verwaltung — GRIMDARK STORE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="topbar">Verwaltung · Produkte anlegen, bearbeiten, löschen · Daten bleiben in diesem Browser</div>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="logo">GRIMDARK<span>·</span>STORE</a>
+      <nav class="nav">
+        <a href="index.html">Shop</a>
+        <a href="admin.html" class="admin-link active">Verwaltung</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2 class="section-title">Produktverwaltung</h2>
+    <p class="section-sub">Änderungen werden sofort im Browser gespeichert. Nutze Export/Import zum Sichern.</p>
+
+    <div class="admin-grid">
+      <!-- Formular -->
+      <div class="panel">
+        <h2 id="formTitle">Neues Produkt</h2>
+        <form id="prodForm">
+          <input type="hidden" id="fId" />
+
+          <div class="field">
+            <label for="fName">Name</label>
+            <input type="text" id="fName" required placeholder="z. B. Primaris Intercessors" />
+          </div>
+
+          <div class="field">
+            <label for="fFaction">Fraktion / Kategorie</label>
+            <input type="text" id="fFaction" list="factionList" required placeholder="z. B. Space Marines" />
+            <datalist id="factionList"></datalist>
+          </div>
+
+          <div class="field">
+            <label for="fPrice">Preis (€)</label>
+            <input type="number" id="fPrice" step="0.01" min="0" required placeholder="44.00" />
+          </div>
+
+          <div class="field">
+            <label for="fDesc">Beschreibung</label>
+            <textarea id="fDesc" required placeholder="Kurze Beschreibung der Einheit …"></textarea>
+          </div>
+
+          <div class="field">
+            <label for="fImageUrl">Bild-URL (optional)</label>
+            <input type="text" id="fImageUrl" placeholder="https://… oder leer lassen" />
+            <div class="hint">Oder eine Datei hochladen:</div>
+            <input type="file" id="fImageFile" accept="image/*" style="margin-top:6px" />
+            <div class="img-preview" id="imgPreview"><span>Keine Vorschau</span></div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost" id="clearImg">Bild entfernen</button>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn--primary" id="saveBtn">Speichern</button>
+            <button type="button" class="btn btn--ghost" id="resetBtn">Abbrechen</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Liste -->
+      <div>
+        <div class="toolbar">
+          <span class="count-badge" id="countBadge"></span>
+          <span class="spacer"></span>
+          <button class="btn" id="exportBtn">Export (JSON)</button>
+          <button class="btn" id="importBtn">Import (JSON)</button>
+          <input type="file" id="importFile" accept="application/json" hidden />
+          <button class="btn btn--danger" id="resetSeedBtn">Zurücksetzen</button>
+        </div>
+        <div class="plist" id="plist"></div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <div>GRIMDARK STORE — Verwaltung</div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

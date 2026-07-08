@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRIMDARK STORE — Warhammer 40.000 Sammlung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="topbar">Kostenlose Ansicht · Nur zur Präsentation · Kein Verkauf</div>
+
+  <header class="header">
+    <div class="header__inner">
+      <a href="index.html" class="logo">GRIMDARK<span>·</span>STORE</a>
+      <nav class="nav" id="nav"></nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Für den Imperator</h1>
+    <p>Eine Schauvitrine der Kriegswelten von Warhammer 40.000. Durchstöbere die Fraktionen, betrachte die Einheiten — ganz ohne Warenkorb.</p>
+    <div class="rule"></div>
+  </section>
+
+  <main class="container">
+    <h2 class="section-title" id="catTitle">Alle Einheiten</h2>
+    <p class="section-sub" id="catSub">Wähle eine Fraktion, um die Sammlung zu filtern.</p>
+
+    <div class="filters" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- Produkt-Detail-Modal -->
+  <div class="modal-backdrop" id="modal">
+    <div class="modal" style="position: relative;">
+      <span class="modal__close" id="modalClose">&times;</span>
+      <div class="modal__media" id="mMedia"></div>
+      <div class="modal__body">
+        <div class="modal__faction" id="mFaction"></div>
+        <h3 class="modal__name" id="mName"></h3>
+        <div class="modal__price" id="mPrice"></div>
+        <p class="modal__desc" id="mDesc"></p>
+        <button class="modal__btn" disabled>In den Warenkorb</button>
+        <div class="modal__note">Nur Ansicht — dieser Shop verkauft nichts.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div>GRIMDARK STORE — eine private Präsentationsseite im Stil eines Tabletop-Shops.</div>
+    <div class="disclaimer">
+      Warhammer 40.000 und alle zugehörigen Namen sind Eigentum von Games Workshop.
+      Diese Seite dient ausschließlich der nicht-kommerziellen Präsentation. Es findet kein Verkauf statt.
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
