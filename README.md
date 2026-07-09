@@ -1,4 +1,4 @@
-# GRIMDARK STORE
+# FRANKLY 40K SHOWROOM
 
 Eine private Präsentationsseite im Stil eines Tabletop-Shops (Games-Workshop-inspiriert).
 Zeigt Warhammer-40.000-Einheiten mit Bild, Beschreibung und Preis — **ohne Verkauf**, kein Warenkorb, kein Zahlungssystem.
